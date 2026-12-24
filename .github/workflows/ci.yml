@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly, to catch models that were renamed or removed
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck -s bash install.sh uninstall.sh scripts/check-catalog.sh
+      - name: Every model in the list still exists
+        run: scripts/check-catalog.sh
+
+  dry-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Model list for this machine
+        run: bash install.sh --list-models
+      - name: Dry run with the defaults
+        run: bash install.sh --dry-run --yes
+      - name: Dry run with Ollama and plain chat
+        run: bash install.sh --dry-run --yes --server ollama --client chat --models qwen3.5-4b
