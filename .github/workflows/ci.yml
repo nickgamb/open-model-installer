@@ -10,7 +10,13 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Plain git instead of actions/checkout: this repository uses SHA-256
+      # object ids, which the checkout action cannot fetch (actions/checkout#1843).
+      - name: Check out
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet FETCH_HEAD
       - name: Shellcheck
         run: shellcheck -s bash install.sh uninstall.sh scripts/check-catalog.sh
       - name: Every model in the list still exists
@@ -23,7 +29,13 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      # Plain git instead of actions/checkout: this repository uses SHA-256
+      # object ids, which the checkout action cannot fetch (actions/checkout#1843).
+      - name: Check out
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet FETCH_HEAD
       - name: Model list for this machine
         run: bash install.sh --list-models
       - name: Dry run with the defaults
