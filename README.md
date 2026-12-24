@@ -155,7 +155,7 @@ uninstalling anything. `--keep-models` leaves the downloads in place, and
 | Apple Silicon Mac, macOS 15+ | oMLX, Ollama or both | Built and tested here |
 | Apple Silicon Mac, older macOS | Ollama | Not yet tested |
 | Intel Mac | Ollama | Not yet tested |
-| Linux | Ollama | Not yet tested |
+| Linux | Ollama | Dry run passes in CI; a full install is not yet tested |
 | Windows | Run it inside WSL | Not yet tested |
 
 It needs `curl`, and enough memory and disk for the model you choose; the
