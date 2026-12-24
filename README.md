@@ -167,4 +167,9 @@ issue with the output of `./install.sh --dry-run`.
 
 ## License
 
-MIT
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+[MIT + No Capture (MITNC-1.1)](LICENSE). It grants MIT-style rights to use,
+copy, modify, distribute and sell, to everyone except the parties the license
+defines as excluded. It is source-available, not OSI open source; "NC" means
+No Capture, not NonCommercial. The [LICENSE](LICENSE) file is the full text.
