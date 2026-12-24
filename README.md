@@ -123,12 +123,6 @@ output, long documents) run on a MacBook Pro M5 Max with 64 GB of memory:
 | Qwen4 35B | oMLX | 70 of 75 | 209 tokens/s | 26 GB |
 | Qwen4 35B | Ollama | 71 of 75 | 210 tokens/s | 44 GB |
 | Qwen3.8 27B, 8-bit | Ollama | 74 of 75 | 62 tokens/s | 44 GB |
-| Qwen3.8 27B, 8-bit | oMLX | 65 of 75 | 51 tokens/s | 40 GB |
-
-The two Qwen3.8 rows are different builds of the same model. On oMLX it wrote
-longer replies, and 9 of its 10 misses were replies cut off at the test's
-6,000-token limit rather than wrong answers. It was also the quicker of the two
-to start on a 31,000-token prompt: 43 seconds against 155.
 
 The smaller models in the list (gpt-oss 20B, Qwen3.5 9B and 4B) were not part of
 that test; they are there so computers with less memory have something that fits.
